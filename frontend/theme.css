@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap');
+@import url("./aeration/manifold.css");
+@import url("./aeration/strip.css");
+
+:root {
+  --ink: oklch(93% .03 132);
+  --paper: oklch(25% .038 145);
+  --surface: oklch(30% .05 150);
+  --muted: oklch(78% .055 139);
+  --line: oklch(50% .06 143);
+  --accent: oklch(84% .13 116);
+  --button-text: oklch(24% .061 144);
+  --error: oklch(86% .12 70);
+  --instrument: oklch(66% .12 144);
+  --deep: oklch(22% .034 149);
+  --body-font: "Noto Sans SC", "PingFang SC", sans-serif;
+  --heading-font: "Noto Sans SC", "PingFang SC", sans-serif;
+  --mono: "IBM Plex Mono", monospace;
+  color-scheme: dark;
+}
+.masthead { border-top: 4px solid var(--instrument); }
+.main-nav { background: var(--surface); }
+.air-head { margin-bottom: clamp(1rem, 3vw, 2.15rem); padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.air-head p { letter-spacing: .16em; color: var(--accent); font-size: .76rem; margin-top: 0; }
+.air-head h1 { font-size: clamp(2.2rem, 4.4vw, 4.25rem); letter-spacing: -.025em; }
+.air-head div { color: var(--muted); }
+.air-split { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(250px, 1fr); gap: clamp(1.1rem, 4vw, 3.2rem); align-items: start; }
+.air-split > section { min-width: 0; }
+.air-pane { min-width: 0; padding-inline-start: 1.15rem; border-inline-start: 1px solid var(--line); }
+.air-work h2 { font-size: clamp(1.1rem, 1.9vw, 1.63rem); margin-bottom: .75rem; }
+.air-work h3 { font-size: clamp(1.05rem, 1.4vw, 1.32rem); }
+.air-pane p { color: var(--muted); }
+.air-form { display: grid; gap: .58rem; }
+.air-form label, .air-pane label { color: var(--muted); font-size: .82rem; }
+.air-form button { margin-top: .3rem; justify-self: start; }
+.air-work button, .air-work input, .air-work select { min-width: 0; }
+.air-feedback { border-left: 3px solid var(--accent); padding: .55rem .75rem; color: var(--ink) !important; background: var(--deep); }
+.air-second { margin-top: 1.4rem; }
+.schedule-detail { margin-top: 1.6rem; }
+@media (max-width: 720px) {
+  .air-split { grid-template-columns: minmax(0, 1fr); }
+  .air-pane { padding: 1rem 0 0; border-left: 0; border-top: 1px solid var(--line); }
+}
+@media print {
+  :root { color-scheme: light; --ink: #141c14; --accent: #294020; --line: #576652; --deep: #e2e9dd;
+    --surface: #e8eee5; --muted: #314330; --paper: #fafbf6; }
+  .print-card { width: 100%; margin: 0; }
+  .masthead, .main-nav, .no-print { display: none; }
+  .air-split { display: block; }
+}

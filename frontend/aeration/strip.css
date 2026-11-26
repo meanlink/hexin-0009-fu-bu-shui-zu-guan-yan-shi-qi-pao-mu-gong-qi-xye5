@@ -1,0 +1,23 @@
+.sensor-strip { margin: 0 0 1.4rem; padding: .85rem; border: 1px solid var(--line); background: var(--deep); }
+.sensor-strip figcaption { color: var(--accent); margin-bottom: .7rem; }
+.sensor-strip small, .meter-key { color: var(--muted); font-size: .76rem; }
+.sensor-columns { height: clamp(7rem, 18vw, 12rem); display: flex; gap: 2px; margin-bottom: .65rem; align-items: flex-end; border-bottom: 1px solid var(--line); }
+.sensor-columns > div { min-width: 0; flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.sensor-columns i { min-width: 0; width: 100%; height: var(--level); background: var(--instrument); }
+.sensor-columns div:nth-child(n+25) i { background: var(--accent); }
+.timeboard { padding: clamp(.6rem, 2vw, 1.05rem); border: 1px solid var(--line); background: var(--deep); }
+.meter-key { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .55rem; margin-bottom: .65rem; }
+.hour-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.meter-hour { display: grid; gap: .26rem; background: var(--surface); border: 0; padding: .4rem .33rem; text-align: left;
+  color: var(--ink); font-family: var(--mono); min-width: 0; }
+.meter-hour > span { color: var(--muted); font-size: clamp(.63rem, .79vw, .76rem); }
+.meter-hour > strong { color: var(--accent); font-size: clamp(.86rem, 1.25vw, 1.13rem); }
+.meter-hour i { display: block; height: 3px; background: var(--line); }
+.meter-hour i::after { content: ""; display: block; width: var(--reserved); height: 100%; background: var(--accent); }
+.meter-hour[aria-pressed=true] { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--deep); }
+.focus-slot { margin-bottom: 1.25rem; padding: .75rem; border: 1px solid var(--line); background: var(--surface); }
+.focus-slot dl { display: grid; gap: .6rem; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: .75rem 0 .35rem; }
+.focus-slot dt, .focus-slot p { color: var(--muted); font-size: .79rem; }
+.focus-slot dd { margin: .25rem 0; font-family: var(--mono); color: var(--accent); }
+@media (max-width: 970px) { .hour-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .hour-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }

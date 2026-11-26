@@ -1,0 +1,35 @@
+.circuit-manifold { border: 1px solid var(--line); border-left: 8px solid var(--instrument); background: var(--deep); padding-inline: clamp(.6rem, 2vw, 1.4rem); }
+.valve-stamp {
+  display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; gap: .76rem;
+  align-items: center; padding: .85rem .45rem; border-bottom: 1px solid var(--line);
+}
+.valve-stamp:last-child { border-bottom: 0; }
+.valve-stamp strong, .valve-stamp small { display: block; }
+.valve-stamp small { color: var(--muted); margin-top: .25rem; font-size: .76rem; }
+.valve-stamp > span { font: 600 clamp(1.15rem, 2vw, 1.65rem) var(--mono); color: var(--accent); text-align: right; }
+.valve-shape { position: relative; height: 2rem; }
+.valve-shape i { position: absolute; width: 1.35rem; height: 1.35rem; inset: .15rem auto auto .55rem; border: 2px solid var(--instrument); border-radius: 50%; }
+.valve-shape i::after { content: ""; position: absolute; inset: .25rem; border: 1px solid var(--instrument); border-radius: 50%; }
+.valve-shape::before { content: ""; position: absolute; width: 2.35rem; height: 1px; top: .82rem; left: 0; background: var(--instrument); }
+.budget-label { display: grid; gap: .4rem; background: var(--deep); border: 1px solid var(--line); padding: .8rem; margin-bottom: .85rem; }
+.budget-label strong { color: var(--accent); }
+.budget-label span { color: var(--muted); font-size: .82rem; }
+.shift-order { border-top: 1px solid var(--line); padding: .75rem .2rem 1rem; }
+.shift-order h3 { margin: .45rem 0; }
+.shift-order header span, .shift-order summary { color: var(--accent); font-size: .82rem; }
+.shift-order summary { cursor: pointer; }
+.shift-order p { color: var(--muted); }
+.shift-order details { margin: .3rem 0 .7rem; }
+.shift-order .air-form { margin-top: .75rem; }
+.shift-order > button { margin: .3rem .5rem .2rem 0; }
+.opening-ticket { background: var(--deep); border: 1px solid var(--line); }
+.opening-ticket > header { padding: .95rem 1.05rem .25rem; border-block-start: 5px solid var(--instrument); background: var(--surface); }
+.opening-ticket header span { color: var(--accent); font-size: .82rem; }
+.opening-ticket h2 { margin: .52rem 0; }
+.opening-ticket .valve-stamp { margin-inline: .6rem; }
+.opening-steps, .hour-signoffs { padding-inline: 2.2rem 1rem; }
+.opening-steps li { padding: .3rem 0; }
+.hour-signoffs { padding-inline-start: 1rem; list-style: none; }
+.hour-signoffs li { display: grid; gap: .35rem; padding: .6rem 0; border-block-start: 1px solid var(--line); }
+.hour-signoffs span { color: var(--muted); }
+.canceled-status { color: var(--error); padding: .65rem; font-weight: 800; }

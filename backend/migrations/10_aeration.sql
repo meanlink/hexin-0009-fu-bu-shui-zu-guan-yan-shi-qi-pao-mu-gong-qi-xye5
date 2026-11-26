@@ -57,3 +57,28 @@ CREATE TABLE IF NOT EXISTS dispatched_hours (
     FOREIGN KEY (revision, hour) REFERENCES flow_forecast(revision, hour)
 );
 CREATE INDEX IF NOT EXISTS dispatched_hours_by_hour ON dispatched_hours(hour);
+
+CREATE TABLE IF NOT EXISTS forecast_releases (
+    revision INTEGER PRIMARY KEY REFERENCES flow_fits(revision),
+    state VARCHAR(16) NOT NULL DEFAULT 'trial'
+        CHECK (state IN ('trial', 'active', 'archived', 'stale', 'failed')),
+    selected_method VARCHAR(32) NOT NULL DEFAULT 'holt_winters',
+    use_new_method INTEGER NOT NULL DEFAULT 0 CHECK (use_new_method IN (0, 1)),
+    origin_count INTEGER NOT NULL DEFAULT 0 CHECK (origin_count >= 0),
+    observation_count INTEGER NOT NULL DEFAULT 0 CHECK (observation_count >= 0),
+    adjustment_lpm DOUBLE PRECISION NOT NULL DEFAULT 0 CHECK (adjustment_lpm >= 0),
+    old_overestimate_count INTEGER CHECK (old_overestimate_count >= 0),
+    new_overestimate_count INTEGER CHECK (new_overestimate_count >= 0),
+    old_mae DOUBLE PRECISION CHECK (old_mae >= 0),
+    new_mae DOUBLE PRECISION CHECK (new_mae >= 0),
+    selection_reason VARCHAR(240),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    activated_at TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS forecast_releases_state_idx ON forecast_releases(state);
+
+CREATE TABLE IF NOT EXISTS active_forecast (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    active_revision INTEGER NOT NULL REFERENCES flow_fits(revision),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

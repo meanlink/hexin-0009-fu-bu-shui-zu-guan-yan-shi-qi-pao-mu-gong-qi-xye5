@@ -3,6 +3,7 @@ from math import cos, pi, sin
 
 from airlock.forecasting import store_fit
 from airlock.telemetry import control
+from airlock.versions import activate_revision
 
 LOCAL = timezone(timedelta(hours=8))
 FIRST = datetime(2026, 11, 20, 0, tzinfo=LOCAL)
@@ -49,6 +50,7 @@ def seed(db):
     if previous == 0 and inserted == len(samples):
         historic = datetime(2026, 11, 24, 16, tzinfo=LOCAL)
         store_fit(db, 96, samples[:96])
+        activate_revision(db, 96)
         created = db.execute(
             """INSERT INTO dispatches(code,circuit_code,title,starts,duration_hours,reserve_lpm,
                state,published_by,published_at) VALUES ('SHIFT-24','B1','展厅预开放彩排',%s,1,12,

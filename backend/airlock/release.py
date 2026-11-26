@@ -7,6 +7,7 @@ from airlock.dispatch import by_code
 from airlock.forecasting import load_at
 from airlock.models import DispatchState
 from airlock.telemetry import control
+from airlock.versions import forecast_for_hour, get_active_revision
 
 
 def circuit_spacing(db, dispatch):
@@ -30,7 +31,8 @@ def circuit_spacing(db, dispatch):
 
 
 def publish(db, code, actor):
-    revision = control(db, lock=True)
+    source_revision = control(db, lock=True)
+    active_revision = get_active_revision(db, lock=True)
     db.one("SELECT code FROM dispatches WHERE code = %s FOR UPDATE", (code,))
     dispatch = by_code(db, code)
     if dispatch["state"] != DispatchState.DRAFT:
@@ -38,21 +40,26 @@ def publish(db, code, actor):
     circuit_spacing(db, dispatch)
     claimed = dispatch["demand_lpm"] + dispatch["reserve_lpm"]
     hours = [dispatch["starts"] + timedelta(hours=i) for i in range(dispatch["duration_hours"])]
+    checked_hours = []
     for hour in hours:
-        forecast = db.one(
-            "SELECT headroom_lpm FROM flow_forecast WHERE revision = %s AND hour = %s", (revision, hour),
-        )
+        forecast = forecast_for_hour(db, hour, active_revision=active_revision)
         clock = hour.astimezone(ZoneInfo("Asia/Shanghai")).strftime("%m-%d %H:%M")
         if not forecast:
             raise HTTPException(409, f"{clock} 暂无当前版本的预测，请先刷新预测或调整档期")
         bookings = load_at(db, hour)
-        free = max(0, forecast["headroom_lpm"] - sum(item["reserved_lpm"] for item in bookings))
+        booked = sum(item["reserved_lpm"] for item in bookings)
+        free = max(0, forecast["headroom_lpm"] - booked)
         if claimed > free:
-            raise HTTPException(409, f"{clock} 总管仅剩 {free} L/min，档期需要 {claimed} L/min")
-    for hour in hours:
+            paused_note = "；该小时已超额或订满，暂停新签" if free <= 0 else ""
+            raise HTTPException(
+                409,
+                f"{clock} 总管仅剩 {free} L/min，档期需要 {claimed} L/min{paused_note}",
+            )
+        checked_hours.append((hour, forecast["revision"]))
+    for hour, forecast_revision in checked_hours:
         db.execute(
             "INSERT INTO dispatched_hours(dispatch_code,hour,revision,reserved_lpm) VALUES (%s,%s,%s,%s)",
-            (code, hour, revision, claimed),
+            (code, hour, forecast_revision, claimed),
         )
     db.execute(
         "UPDATE dispatches SET state = %s, published_by = %s, published_at = CURRENT_TIMESTAMP WHERE code = %s",

@@ -26,6 +26,10 @@ def record(db, form):
     if not count:
         raise HTTPException(409, "该小时已入表，避免重复采样覆盖")
     db.execute("UPDATE feed_control SET revision = revision + 1 WHERE id = 1")
+    # Any calculation still marked as an unpublished trial is now stale.
+    db.execute(
+        "UPDATE forecast_releases SET state = 'stale' WHERE state = 'trial'"
+    )
     return {"revision": revision + 1, "hour": form.hour}
 
 

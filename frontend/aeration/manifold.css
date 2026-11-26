@@ -33,3 +33,11 @@
 .hour-signoffs li { display: grid; gap: .35rem; padding: .6rem 0; border-block-start: 1px solid var(--line); }
 .hour-signoffs span { color: var(--muted); }
 .canceled-status { color: var(--error); padding: .65rem; font-weight: 800; }
+
+.meter-hour--paused { outline: 1px solid var(--error); }
+.meter-hour--paused strong { color: var(--error); }
+.focus-slot--full { border-inline-start: 4px solid var(--accent); padding-inline-start: .8rem; }
+.focus-slot--over { border-inline-start: 4px solid var(--error); padding-inline-start: .8rem; }
+.budget-warning, .signing-paused { color: var(--error) !important; font-weight: 600; }
+.shift-order.is-over-quota { border-inline-start: 3px solid var(--error); padding-inline-start: .7rem; }
+.shift-order button[disabled][data-publish] { opacity: .72; cursor: not-allowed; }

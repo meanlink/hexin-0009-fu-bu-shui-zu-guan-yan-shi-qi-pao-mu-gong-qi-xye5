@@ -21,15 +21,20 @@ export function newOrder(circuits, start) {
   </form>`;
 }
 
-export function orderCard(order, writable, signer) {
+export function orderCard(order, writable, signer, blocked = null) {
   const draft = order.state === "draft";
-  return `<article class="shift-order">
+  return `<article class="shift-order${blocked?.kind === "quota" ? " is-over-quota" : ""}"
+      data-signing-blocked="${blocked ? esc(blocked.kind) : "false"}">
     <header><span>${esc(order.code)} · ${dispatchNames[order.state]}</span><h3>${esc(order.title)}</h3>
       <p>${esc(order.circuit_code)} ｜ ${day(order.starts)} ${hour(order.starts)} ｜ ${order.duration_hours} 小时
       ｜ 合计 ${order.demand_lpm + order.reserve_lpm} L/min</p></header>
     ${draft && writable ? `<details><summary>调整档期或保留量</summary><form class="air-form" data-adjust="${esc(order.code)}">
       ${hoursFields(order)}<button>保存调整</button></form></details>` : ""}
-    ${draft && signer ? `<button data-publish="${esc(order.code)}">发布开阀令</button>` : ""}
+    ${draft && signer ? `<button data-publish="${esc(order.code)}"
+        data-signing-blocked="${blocked ? esc(blocked.kind) : "false"}"
+        ${blocked ? "disabled aria-disabled=\"true\"" : ""}
+        title="${blocked ? esc(blocked.reason) : "逐小时核对预测和已签预留"}">发布开阀令</button>` : ""}
+    ${draft && signer && blocked ? `<p class="signing-paused" role="status"><strong>${blocked.kind === "quota" ? "超额时段，暂停新签：" : "暂不能签发："}</strong>${esc(blocked.reason)}</p>` : ""}
     ${order.state === "published" && signer ? `<button data-cancel="${esc(order.code)}">撤销并退回余量</button>` : ""}
     ${draft ? "" : `<a data-card="${esc(order.code)}" href="/#opening">查看班前卡</a>`}
   </article>`;
